@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IA para tu día a día — Guía para mayores de 50</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200;0,9..144,400;0,9..144,600;1,9..144,200;1,9..144,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink:    #1C1810;
+  --cream:  #FAF7F1;
+  --warm:   #F2EBE0;
+  --sand:   #E4D9C8;
+  --gold:   #C8970A;
+  --gold-l: #FDF4DC;
+  --rust:   #B85430;
+  --teal:   #1D6B5A;
+  --purple: #7B4FA0;
+  --brown:  #8B6E52;
+  --text:   #3A2E20;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* ── HERO ── */
+.hero {
+  background: var(--ink);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 4rem 1.5rem 3rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(200,151,10,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-eyebrow {
+  display: inline-block;
+  border: 1px solid rgba(200,151,10,0.4);
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 5px 16px;
+  border-radius: 20px;
+  margin-bottom: 2rem;
+  position: relative; z-index: 1;
+}
+.hero h1 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2.2rem, 6vw, 4.5rem);
+  font-weight: 200;
+  line-height: 1.1;
+  color: #FAF7F1;
+  max-width: 700px;
+  margin-bottom: 1.5rem;
+  position: relative; z-index: 1;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--gold);
+}
+.hero-sub {
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  color: rgba(250,247,241,0.6);
+  max-width: 500px;
+  line-height: 1.75;
+  margin-bottom: 2.5rem;
+  position: relative; z-index: 1;
+}
+.hero-price-block {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 2rem;
+  position: relative; z-index: 1;
+}
+.price-tag {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2.2rem, 6vw, 3.5rem);
+  font-weight: 400;
+  color: var(--gold);
+  line-height: 1;
+}
+.price-desc {
+  text-align: left;
+  font-size: 13px;
+  color: rgba(250,247,241,0.5);
+  line-height: 1.5;
+}
+.cta-btn {
+  background: var(--gold);
+  color: var(--ink);
+  border: none;
+  border-radius: 50px;
+  padding: 1rem 2.5rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.2s;
+  position: relative; z-index: 1;
+  box-shadow: 0 4px 24px rgba(200,151,10,0.35);
+}
+.cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(200,151,10,0.45);
+}
+.hero-nota {
+  margin-top: 1rem;
+  font-size: 12px;
+  color: rgba(250,247,241,0.35);
+  position: relative; z-index: 1;
+}
+.hero-scroll {
+  position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+  color: rgba(250,247,241,0.25); font-size: 1.2rem; animation: bounce 2s infinite;
+}
+@keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+
+/* ── PARA QUIÉN ── */
+.section { padding: 5rem 1.5rem; max-width: 900px; margin: 0 auto; }
+.section-eyebrow {
+  font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--brown); margin-bottom: 1rem;
+}
+.section h2 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 200; line-height: 1.2;
+  margin-bottom: 1.5rem; color: var(--ink);
+}
+.section h2 em { font-style: italic; color: var(--rust); }
+
+.para-quien-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 2rem;
+}
+.para-quien-item {
+  background: var(--warm);
+  border: 1px solid var(--sand);
+  border-radius: 14px;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.pq-icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 2px; }
+.pq-text { font-size: 15px; line-height: 1.6; color: var(--text); }
+.pq-text strong { color: var(--ink); font-weight: 500; }
+
+/* ── MÓDULOS ── */
+.modulos-section {
+  background: var(--ink);
+  padding: 5rem 1.5rem;
+}
+.modulos-inner { max-width: 900px; margin: 0 auto; }
+.modulos-inner .section-eyebrow { color: rgba(200,151,10,0.6); }
+.modulos-inner h2 { color: #FAF7F1; }
+.modulos-inner h2 em { color: var(--gold); }
+
+.modulos-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 2.5rem;
+}
+.modulo-pill {
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid;
+}
+.modulo-num {
+  width: 30px; height: 30px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Fraunces', serif; font-size: 13px;
+  font-weight: 600; flex-shrink: 0; color: white;
+}
+.modulo-info { flex: 1; }
+.modulo-titulo { font-size: 14px; font-weight: 500; margin-bottom: 2px; }
+.modulo-sub { font-size: 12px; opacity: 0.7; }
+
+/* ── QUÉ APRENDERÁS ── */
+.aprenderas-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 2.5rem;
+}
+.aprende-card {
+  background: var(--warm);
+  border: 1px solid var(--sand);
+  border-radius: 16px;
+  padding: 1.5rem;
+  text-align: center;
+}
+.aprende-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+.aprende-titulo { font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 6px; }
+.aprende-desc { font-size: 13px; line-height: 1.6; color: var(--brown); }
+
+/* ── GARANTÍA Y COMPROMISO ── */
+.garantia-section {
+  background: var(--warm);
+  padding: 5rem 1.5rem;
+  border-top: 1px solid var(--sand);
+  border-bottom: 1px solid var(--sand);
+}
+.garantia-inner { max-width: 900px; margin: 0 auto; }
+.garantia-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 2.5rem;
+}
+.garantia-card {
+  background: var(--cream);
+  border-radius: 16px;
+  padding: 1.5rem;
+  border: 1px solid var(--sand);
+  text-align: center;
+}
+.garantia-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+.garantia-titulo { font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 6px; }
+.garantia-desc { font-size: 13px; line-height: 1.6; color: var(--brown); }
+.garantia-nota {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--ink);
+  font-weight: 200;
+  max-width: 620px;
+  margin: 2.5rem auto 0;
+  text-align: center;
+}
+
+/* ── PRECIO FINAL ── */
+.precio-section {
+  padding: 6rem 1.5rem;
+  text-align: center;
+  background: var(--cream);
+}
+.precio-inner { max-width: 560px; margin: 0 auto; }
+.precio-card {
+  background: var(--ink);
+  border-radius: 24px;
+  padding: 3rem 2.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.precio-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(200,151,10,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+.precio-tag-sm {
+  display: inline-block;
+  border: 1px solid rgba(200,151,10,0.35);
+  color: var(--gold);
+  font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 4px 14px; border-radius: 20px; margin-bottom: 1.5rem;
+  position: relative; z-index: 1;
+}
+.precio-amount {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2.8rem, 9vw, 5rem); font-weight: 200;
+  color: var(--gold); line-height: 1;
+  margin-bottom: 0.5rem;
+  position: relative; z-index: 1;
+}
+.precio-divisa {
+  font-size: 1.5rem; vertical-align: top; margin-top: 0.75rem; display: inline-block;
+}
+.precio-desc-sm {
+  color: rgba(250,247,241,0.5); font-size: 14px; margin-bottom: 2rem;
+  position: relative; z-index: 1;
+}
+.precio-incluye {
+  list-style: none;
+  margin-bottom: 2.5rem;
+  text-align: left;
+  position: relative; z-index: 1;
+}
+.precio-incluye li {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 14px; color: rgba(250,247,241,0.75);
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.precio-incluye li:last-child { border-bottom: none; }
+.precio-incluye .check { color: var(--gold); font-size: 1rem; }
+.precio-garantia {
+  font-size: 12px; color: rgba(250,247,241,0.35);
+  margin-top: 1rem; position: relative; z-index: 1;
+}
+
+/* ── FAQ ── */
+.faq-section { padding: 5rem 1.5rem; max-width: 700px; margin: 0 auto; }
+.faq-item {
+  border-bottom: 1px solid var(--sand);
+  padding: 1.25rem 0;
+  cursor: pointer;
+}
+.faq-item:first-of-type { border-top: 1px solid var(--sand); }
+.faq-q {
+  font-size: 15px; font-weight: 500; color: var(--ink);
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+}
+.faq-arrow { font-size: 1rem; color: var(--brown); transition: transform 0.2s; flex-shrink: 0; }
+.faq-item.open .faq-arrow { transform: rotate(180deg); }
+.faq-a {
+  display: none;
+  font-size: 14px; line-height: 1.75; color: var(--brown);
+  margin-top: 0.75rem;
+}
+.faq-item.open .faq-a { display: block; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--ink);
+  padding: 3rem 1.5rem;
+  text-align: center;
+}
+footer p { font-size: 13px; color: rgba(250,247,241,0.3); margin-bottom: 6px; }
+footer em { color: var(--gold); font-style: normal; }
+
+/* ── DIVIDER ── */
+.divider {
+  width: 100%; max-width: 900px; margin: 0 auto;
+  height: 1px; background: var(--sand);
+}
+
+@media (max-width: 600px) {
+  .para-quien-grid, .modulos-grid, .aprenderas-grid, .testimonios-grid { grid-template-columns: 1fr; }
+  .precio-card { padding: 2rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Guía digital · Descarga inmediata</div>
+  <h1>La IA explicada para<br><em>mayores de 50 años</em></h1>
+  <p class="hero-sub">8 módulos prácticos para usar ChatGPT y Claude en tu vida diaria — sin tecnicismos, sin miedo, con ejemplos reales.</p>
+  <div class="hero-price-block">
+    <div class="price-tag">$20.000</div>
+    <div class="price-desc">COP · Pago único<br>Sin suscripción</div>
+  </div>
+  <a href="#comprar" class="cta-btn">Quiero esta guía →</a>
+  <p class="hero-nota">Descarga inmediata · Funciona en celular, tablet y computador</p>
+  <div class="hero-scroll">↓</div>
+</section>
+
+<!-- PARA QUIÉN -->
+<div class="section">
+  <p class="section-eyebrow">¿Es para mí?</p>
+  <h2>Esta guía es para ti si<br>alguna vez pensaste <em>"yo no soy<br>bueno con la tecnología"</em></h2>
+  <div class="para-quien-grid">
+    <div class="para-quien-item">
+      <div class="pq-icon">👴</div>
+      <div class="pq-text">Tienes <strong>más de 50 años</strong> y quieres aprovechar la IA sin sentirte perdido/a</div>
+    </div>
+    <div class="para-quien-item">
+      <div class="pq-icon">💊</div>
+      <div class="pq-text">Quieres <strong>entender tus medicamentos</strong> y preparar mejor tus citas médicas</div>
+    </div>
+    <div class="para-quien-item">
+      <div class="pq-icon">✉️</div>
+      <div class="pq-text">Te cuesta <strong>escribir cartas formales</strong> o no sabes cómo responder ciertos mensajes</div>
+    </div>
+    <div class="para-quien-item">
+      <div class="pq-icon">📸</div>
+      <div class="pq-text">Tienes <strong>fotos antiguas</strong> que quisieras restaurar o recuerdos que quieres preservar</div>
+    </div>
+    <div class="para-quien-item">
+      <div class="pq-icon">✈️</div>
+      <div class="pq-text">Sueñas con <strong>planear ese viaje</strong> pero no sabes por dónde empezar</div>
+    </div>
+    <div class="para-quien-item">
+      <div class="pq-icon">🛡️</div>
+      <div class="pq-text">Quieres saber <strong>cómo protegerte</strong> de las nuevas estafas que usan inteligencia artificial</div>
+    </div>
+  </div>
+</div>
+
+<!-- MÓDULOS -->
+<section class="modulos-section">
+  <div class="modulos-inner">
+    <p class="section-eyebrow">Contenido</p>
+    <h2>8 módulos que puedes<br>empezar <em>hoy mismo</em></h2>
+    <div class="modulos-grid">
+      <div class="modulo-pill" style="background:rgba(255,255,255,0.04);border-color:rgba(255,255,255,0.08);">
+        <div class="modulo-num" style="background:#2C2416;">1</div>
+        <div class="modulo-info">
+          <div class="modulo-titulo" style="color:#FAF7F1;">¿Qué es la IA?</div>
+          <div class="modulo-sub" style="color:rgba(250,247,241,0.45);">Sin miedo, paso a paso</div>
+        </div>
+      </div>
+      <div class="modulo-pill" style="background:rgba(184,84,56,0.08);border-color:rgba(184,84,56,0.2);">
+        <div class="modulo-num" style="background:#B85438;">2</div>
+        <div class="modulo-info">
+          <div class="modulo-titulo" style="color:#FAF7F1;">Cómo hablarle bien</div>
+          <div class="modulo-sub" style="color:rgba(250,247,241,0.45);">La fórmula de 3 ingredientes</div>
+        </div>
+      </div>
+      <div class="modulo-pill" style="background:rgba(29,107,90,0.08);border-color:rgba(29,107,90,0.25);">
+        <div class="modulo-num" style="background:#1D6B5A;">3</div>
+        <div class="modulo-info">
+          <div class="modulo-titulo" style="color:#FAF7F1;">Salud y medicamentos</div>
+          <div class="modulo-sub" style="color:rgba(250,247,241,0.45);">Tu aliada en salud</div>
+        </div>
+      </div>
+      <div class="modulo-pill" style="background:rgba(58,95,163,0.08);border-color:rgba(58,95,163,0.25);">
+        <div class="modulo-num" style="background:#3A5FA3;">4</div>
+        <div class="modulo-info">
+          <div class="modulo-titulo" style="color:#FAF7F1;">Cartas y mensajes</div>
+          <div class="modulo-sub" style="color:rgba(250,247,241,0.45);">Escribe textos perfectos</div>
+        </div>
+      </div>
+      <div class="modulo-pill" style="background:rgba(123,79,160,0.08);border-color:rgba(123,79,160,0.25);">
+        <div class="modulo-num" style="background:#7B4FA0;">5</div>
+        <div class="modulo-info">
+          <div class="modulo-titulo" style="color:#FAF7F1;">Fotos y recuerdos</div>
+          <div class="modulo-sub" style="color:rgba(250,247,241,0.45);">Más vivos que nunca</div>
+        </div>
+      </div>
+      <div class="modulo-pill" style="background:rgba(74,124,42,0.08);border-color:rgba(74,124,42,0.25);">
+        <div class="modulo-num" style="background:#4A7C2A;">6</div>
+        <div class="modulo-info">
+          <div class="modulo-titulo" style="color:#FAF7F1;">Recetas y viajes</div>
+          <div class="modulo-sub" style="color:rgba(250,247,241,0.45);">Los usos más divertidos</div>
+        </div>
+      </div>
+      <div class="modulo-pill" style="background:rgba(138,58,42,0.08);border-color:rgba(138,58,42,0.25);">
+        <div class="modulo-num" style="background:#8A3A2A;">7</div>
+        <div class="modulo-info">
+          <div class="modulo-titulo" style="color:#FAF7F1;">Verdad y mentira</div>
+          <div class="modulo-sub" style="color:rgba(250,247,241,0.45);">Úsala con seguridad</div>
+        </div>
+      </div>
+      <div class="modulo-pill" style="background:rgba(138,104,32,0.08);border-color:rgba(138,104,32,0.25);">
+        <div class="modulo-num" style="background:#8A6820;">8</div>
+        <div class="modulo-info">
+          <div class="modulo-titulo" style="color:#FAF7F1;">¡Lo lograste!</div>
+          <div class="modulo-sub" style="color:rgba(250,247,241,0.45);">Cierre, diploma y reto de 7 días</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUÉ APRENDERÁS -->
+<div class="section">
+  <p class="section-eyebrow">Lo que vas a lograr</p>
+  <h2>Habilidades reales para<br>usar <em>desde el primer día</em></h2>
+  <div class="aprenderas-grid">
+    <div class="aprende-card">
+      <div class="aprende-icon">💬</div>
+      <div class="aprende-titulo">Hablarle a la IA correctamente</div>
+      <div class="aprende-desc">Una fórmula simple de 3 partes que hace que la IA te dé exactamente lo que necesitas — siempre.</div>
+    </div>
+    <div class="aprende-card">
+      <div class="aprende-icon">💊</div>
+      <div class="aprende-titulo">Entender tus medicamentos</div>
+      <div class="aprende-desc">Prompts listos para preguntar sobre cualquier medicamento y preparar las preguntas correctas para tu médico.</div>
+    </div>
+    <div class="aprende-card">
+      <div class="aprende-icon">✉️</div>
+      <div class="aprende-titulo">Escribir cartas perfectas</div>
+      <div class="aprende-desc">Cartas formales, mensajes difíciles, felicitaciones especiales — la IA como tu asistente de escritura personal.</div>
+    </div>
+    <div class="aprende-card">
+      <div class="aprende-icon">📸</div>
+      <div class="aprende-titulo">Restaurar fotos antiguas</div>
+      <div class="aprende-desc">Devuelve la vida a tus recuerdos familiares. Sin costo, en minutos, desde tu celular.</div>
+    </div>
+    <div class="aprende-card">
+      <div class="aprende-icon">🛡️</div>
+      <div class="aprende-titulo">Protegerte de estafas con IA</div>
+      <div class="aprende-desc">Aprende a detectar los nuevos engaños que usan IA para imitar voces y crear mensajes falsos convincentes.</div>
+    </div>
+    <div class="aprende-card">
+      <div class="aprende-icon">✈️</div>
+      <div class="aprende-titulo">Planear viajes perfectos</div>
+      <div class="aprende-desc">Tu agencia de viajes personal y gratuita — itinerarios completos adaptados a tu ritmo y presupuesto.</div>
+    </div>
+  </div>
+</div>
+
+<!-- GARANTÍA Y COMPROMISO -->
+<section class="garantia-section">
+  <div class="garantia-inner">
+    <p class="section-eyebrow">Nuestro compromiso</p>
+    <h2>Pensada para que la<br><em>aproveches sin riesgo</em></h2>
+    <div class="garantia-grid">
+      <div class="garantia-card">
+        <div class="garantia-icon">🔒</div>
+        <div class="garantia-titulo">Garantía de 7 días</div>
+        <div class="garantia-desc">Si sientes que no es para ti, escríbenos dentro de los primeros 7 días y te devolvemos tu dinero. Sin preguntas complicadas.</div>
+      </div>
+      <div class="garantia-card">
+        <div class="garantia-icon">💬</div>
+        <div class="garantia-titulo">Soporte real</div>
+        <div class="garantia-desc">Si algo no se abre o tienes dudas sobre cómo usar la guía, puedes escribirnos directamente y te ayudamos.</div>
+      </div>
+      <div class="garantia-card">
+        <div class="garantia-icon">🔄</div>
+        <div class="garantia-titulo">Hecha con cuidado</div>
+        <div class="garantia-desc">Cada módulo fue diseñado pensando en personas que están empezando con la IA — sin prisa, sin tecnicismos, paso a paso.</div>
+      </div>
+    </div>
+    <p class="garantia-nota">"Creamos esta guía porque creemos que la edad nunca debería ser una barrera para aprovechar las herramientas que están cambiando el mundo."</p>
+  </div>
+</section>
+
+<!-- PRECIO -->
+<section class="precio-section" id="comprar">
+  <div class="precio-inner">
+    <p style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--brown);margin-bottom:1.5rem;">Accede ahora</p>
+    <div class="precio-card">
+      <div class="precio-tag-sm">Precio de lanzamiento</div>
+      <div class="precio-amount"><span class="precio-divisa">$</span>20.000 <span style="font-size:1.5rem;">COP</span></div>
+      <p class="precio-desc-sm">Pago único · Sin suscripción · Tuya para siempre</p>
+      <ul class="precio-incluye">
+        <li><span class="check">✦</span> 8 módulos interactivos completos</li>
+        <li><span class="check">✦</span> +60 prompts listos para copiar y usar</li>
+        <li><span class="check">✦</span> Checklist médico imprimible</li>
+        <li><span class="check">✦</span> Reto de 7 días para crear el hábito</li>
+        <li><span class="check">✦</span> Tu diploma de usuario/a de IA</li>
+        <li><span class="check">✦</span> Funciona en celular, tablet y computador</li>
+        <li><span class="check">✦</span> Acceso inmediato al descargar</li>
+      </ul>
+      <a href="#" class="cta-btn" style="width:100%;text-align:center;display:block;">Comprar ahora por $20.000 COP →</a>
+      <p class="precio-garantia">Descarga segura · Pago con tarjeta, PSE o efectivo</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<div class="faq-section">
+  <p class="section-eyebrow">Preguntas frecuentes</p>
+  <h2 style="font-family:'Fraunces',serif;font-size:clamp(1.5rem,3vw,2rem);font-weight:200;margin-bottom:2rem;color:var(--ink);">Lo que más nos<br><em style="font-style:italic;color:var(--rust);">preguntan</em></h2>
+  <div id="faqList"></div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p style="font-family:'Fraunces',serif;font-size:1.1rem;font-weight:200;color:rgba(250,247,241,0.6);margin-bottom:1rem;">IA para tu <em>día a día</em></p>
+  <p>Guía práctica para mayores de 50 años</p>
+  <p style="margin-top:1.5rem;">Medellín, Colombia · 2026</p>
+</footer>
+
+<script>
+// FAQ accordion
+var faqs = [
+  { q: '¿Necesito saber de tecnología para usar esta guía?', a: 'No. Está diseñada específicamente para personas que nunca han usado inteligencia artificial. Cada paso está explicado con capturas de pantalla, ejemplos reales y lenguaje simple.' },
+  { q: '¿Cómo recibo la guía después de comprar?', a: 'Inmediatamente después del pago recibes un enlace de descarga en tu correo. Descargas el archivo, lo abres en tu navegador (Chrome, Safari, Edge) y listo — no necesitas instalar nada.' },
+  { q: '¿Funciona en mi celular?', a: 'Sí. Funciona perfectamente en celular Android e iPhone, tablet, computador con Windows o Mac. Solo necesitas un navegador de internet.' },
+  { q: '¿Necesito pagar algo más después de comprar la guía?', a: 'No. La guía en sí es un pago único de $20.000 COP. Las herramientas de IA que enseña (ChatGPT y Claude) tienen versiones completamente gratuitas que son suficientes para todo lo que cubre la guía.' },
+  { q: '¿Puedo compartirla con mi familia?', a: 'La guía es para uso personal. Si quieres que un familiar también la tenga, puedes regalarle una copia por el mismo precio de $20.000 COP — es el mejor regalo tecnológico que le puedes dar.' },
+  { q: '¿Y si no entiendo algo?', a: 'Cada módulo tiene ejercicios prácticos y prompts listos para copiar. Si aun así tienes dudas, el módulo 2 te enseña exactamente cómo pedirle a la IA que te explique cualquier cosa de nuevo, cuantas veces necesites.' },
+];
+
+var faqList = document.getElementById('faqList');
+faqs.forEach(function(f) {
+  var item = document.createElement('div');
+  item.className = 'faq-item';
+  item.innerHTML = '<div class="faq-q">' + f.q + '<span class="faq-arrow">↓</span></div><div class="faq-a">' + f.a + '</div>';
+  item.addEventListener('click', function() {
+    var isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(function(i){ i.classList.remove('open'); });
+    if (!isOpen) item.classList.add('open');
+  });
+  faqList.appendChild(item);
+});
+</script>
+</body>
+</html>
